@@ -45,7 +45,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection("datalekken", (api) => {
     const lekken = api
       .getFilteredByGlob("datalekken/*.md")
-      .filter((lek) => isVoorvertoning || !lek.data.voorbeeld);
+      .filter(
+        ({ data }) => !data.voorbeeld || (isVoorvertoning && alsDatum(data.datum) <= vandaag()),
+      );
     lekken.forEach(controleer);
     return lekken.sort(
       (a, b) =>
