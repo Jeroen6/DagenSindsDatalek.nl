@@ -53,7 +53,7 @@ Open http://localhost:8081. Dit is de site zoals GitHub hem publiceert: zonder v
 1. Maak op GitHub een lege openbare repository en push deze map naar `main`.
 2. Kies in de repository **Settings → Pages → Source: GitHub Actions**.
 3. Start de workflow opnieuw via **Actions** als de eerste keer mislukte omdat stap 2 nog niet gedaan was.
-4. Vul bij **Settings → Pages → Custom domain** `dagensindsdatalek.nl` in en stel bij je domeinprovider de DNS in volgens [de uitleg van GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site). Het bestand `CNAME` alleen is niet genoeg: GitHub negeert het als je via Actions publiceert.
+4. Vul bij **Settings → Pages → Custom domain** `dagensindsdatalek.nl` in en stel bij je domeinprovider de DNS in volgens [de uitleg van GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
 ## Waar staat wat?
 

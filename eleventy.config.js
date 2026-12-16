@@ -36,7 +36,6 @@ export default function (eleventyConfig) {
   eleventyConfig.ignores.add("README.md");
   eleventyConfig.ignores.add(".github/**");
   eleventyConfig.addPassthroughCopy("assets");
-  eleventyConfig.addPassthroughCopy("CNAME");
 
   // Geen HTML in de .md-bestanden: handig als anderen een lek insturen.
   eleventyConfig.amendLibrary("md", (md) => md.set({ html: false }));
