@@ -15,9 +15,11 @@ const zonderLek = { sinds: "2027-01-01", record: 0, heeftLek: false };
 
 test("aftellen voor de start, daarna tellen vanaf 0", () => {
   assert.deepEqual(tellerstand({ ...zonderLek, vandaag: "2026-12-31" }), {
-    getal: 1, tekst: "dag tot we beginnen met", nadruk: "tellen", record: "0 dagen",
+    begonnen: false, getal: 1, tekst: "dag tot we beginnen met", nadruk: "tellen", record: "0 dagen",
   });
-  assert.equal(tellerstand({ ...zonderLek, vandaag: "2027-01-01" }).getal, 0);
+  const eersteDag = tellerstand({ ...zonderLek, vandaag: "2027-01-01" });
+  assert.equal(eersteDag.getal, 0);
+  assert.equal(eersteDag.begonnen, true);
   assert.equal(tellerstand({ ...zonderLek, vandaag: "2027-01-11" }).getal, 10);
 });
 

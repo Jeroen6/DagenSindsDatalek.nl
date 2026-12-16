@@ -34,14 +34,20 @@ export function tellerstand({ sinds, record, heeftLek, vandaag }) {
   if (verschil < 0) [tekst, nadruk] = [`${dagen} tot we beginnen met`, "tellen"];
   else if (heeftLek) [tekst, nadruk] = [`${dagen} sinds het laatste`, "gepubliceerde datalek"];
 
-  return { getal, tekst, nadruk, record: inDagen(Math.max(record, verschil, 0)) };
+  return {
+    begonnen: verschil >= 0,
+    getal,
+    tekst,
+    nadruk,
+    record: inDagen(Math.max(record, verschil, 0)),
+  };
 }
 
 if (typeof document !== "undefined") {
   const teller = document.querySelector("[data-sinds]");
 
   const werkBij = () => {
-    const stand = tellerstand({
+    const { begonnen, ...stand } = tellerstand({
       sinds: teller.dataset.sinds,
       record: Number(teller.dataset.record),
       heeftLek: teller.dataset.heeftLek === "true",
@@ -51,6 +57,8 @@ if (typeof document !== "undefined") {
       const element = document.querySelector(`[data-teller="${naam}"]`);
       if (element.textContent !== String(waarde)) element.textContent = waarde;
     }
+    // De uitnodiging om een lek toe te voegen verschijnt pas als we tellen.
+    document.querySelector("[data-na-start]").hidden = !begonnen;
   };
 
   werkBij();
