@@ -33,7 +33,7 @@ function controleer(lek) {
 }
 
 export default function (eleventyConfig) {
-  eleventyConfig.ignores.add("README.md");
+  eleventyConfig.ignores.add("*.md"); // README en dergelijke in de hoofdmap
   eleventyConfig.ignores.add(".github/**");
   eleventyConfig.addPassthroughCopy("assets");
 
