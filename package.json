@@ -2,6 +2,7 @@
   "name": "dagensindsdatalek",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Satirische teller: hoeveel dagen sinds het laatste datalek in het nieuws?",
   "scripts": {

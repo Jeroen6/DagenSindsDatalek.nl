@@ -9,3 +9,4 @@
 - [ ] `bron` is een link naar een openbaar nieuwsbericht of een bericht van de organisatie zelf
 - [ ] De tekst klopt met de bron en noemt geen persoonsgegevens
 - [ ] De grap gaat over de organisatie, niet over de slachtoffers
+- [ ] De tekst is van mijzelf en mag onder CC BY 4.0 worden gepubliceerd

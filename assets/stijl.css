@@ -130,6 +130,7 @@ footer {
   border-top: var(--lijn);
   font-size: 0.875rem;
 }
+.licentie { margin-top: 0.75rem; color: var(--zacht); }
 
 @media (max-width: 42rem) {
   body { padding-top: 0.75rem; }

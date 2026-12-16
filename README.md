@@ -65,3 +65,11 @@ Open http://localhost:8081. Dit is de site zoals GitHub hem publiceert: zonder v
 | `assets/teller.js` | De berekening van de teller |
 | `_data/site.js` | Titel, adres en startdatum |
 | `eleventy.config.js` | Instellingen en controles van de sitebouwer ([Eleventy](https://www.11ty.dev)) |
+
+## Licentie
+
+- De lijst met datalekken (alles in `datalekken/`) valt onder [CC BY 4.0](datalekken/LICENSE). Hergebruik mag, met vermelding van dagensindsdatalek.nl.
+- De code valt onder [MIT](LICENSE).
+- De lettertypes in `assets/fonts/` hebben hun eigen licentie (SIL Open Font License), die ernaast staat.
+
+Met een pull request ga je ermee akkoord dat je bijdrage onder dezelfde licentie wordt gepubliceerd.
