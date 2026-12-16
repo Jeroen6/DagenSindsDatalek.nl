@@ -1,0 +1,38 @@
+---
+layout: basis.njk
+permalink: index.html
+---
+{% from "lek.njk" import details %}
+{% set teller = collections.datalekken | teller %}
+{% set laatste = collections.datalekken[0] %}
+<main class="boven">
+  {% if teller.doetAlsof %}<p class="voorbeeld">Voorvertoning: doet alsof het {{ teller.doetAlsof | leesbareDatum }} is</p>{% endif %}
+  <h1 class="teller" data-sinds="{{ teller.sinds }}" data-record="{{ teller.record }}" data-heeft-lek="{{ teller.heeftLek }}" data-vandaag="{{ teller.doetAlsof }}">
+    <span class="getal" data-teller="getal">{{ teller.nu.getal }}</span>
+    <span class="tekst" data-teller="tekst">{{ teller.nu.tekst }}</span>
+  </h1>
+  <p class="record">Record: <span data-teller="record">{{ teller.nu.record }}</span> zonder datalek</p>
+  {% if laatste %}
+  <article class="laatste">
+    <h2>Het laatste lek</h2>
+    {{ details(laatste) }}
+  </article>
+  <a class="naar-lijst" href="#lijst">Alle datalekken ({{ collections.datalekken.length }}) ↓</a>
+  {% endif %}
+</main>
+
+{% if laatste %}
+<section class="lijst" id="lijst">
+  <h2>Alle datalekken sinds {{ site.startdatum | leesbareDatum }}</h2>
+  <ol reversed>
+    {% for lek in collections.datalekken %}
+    <li>{{ details(lek) }}</li>
+    {% endfor %}
+  </ol>
+</section>
+{% endif %}
+
+<footer>
+  <p>Dit is een satirische website. De grappen zijn van ons, de datalekken helaas niet: bij elk lek staat een link naar het nieuwsbericht. We tellen alleen wat het nieuws haalt, dus het echte aantal ligt hoger.</p>
+  <p><a href="feed.xml">RSS</a></p>
+</footer>

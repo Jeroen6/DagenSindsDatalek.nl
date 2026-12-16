@@ -1,0 +1,11 @@
+{% macro details(lek) %}
+<p class="lek-kop">
+  <time datetime="{{ lek.data.datum | iso }}">{{ lek.data.datum | leesbareDatum }}</time>
+  <strong>{{ lek.data.organisatie }}</strong>
+  {% if lek.data.voorbeeld %}<span class="voorbeeld">verzonnen voorbeeld</span>{% endif %}
+</p>
+{{ lek.content | safe }}
+<p class="lek-voet">
+  {% if lek.data.getroffen %}{{ lek.data.getroffen | getal }} getroffenen · {% endif %}<a href="{{ lek.data.bron }}" rel="noopener">Bron</a>
+</p>
+{% endmacro %}
