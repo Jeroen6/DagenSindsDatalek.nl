@@ -1,69 +1,159 @@
-/* Voorlopige vormgeving: kleuren en lettertype staan hier bovenaan. */
+/* Lettertypes staan op de site zelf, zodat er niets naar Google lekt. */
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+/* Kleuren: eerst licht, dan donker. De browser kiest zelf. */
 :root {
   color-scheme: light dark;
-  --achtergrond: light-dark(#fff, #16181d);
-  --tekst: light-dark(#1b1d22, #eceef2);
-  --zacht: light-dark(#5c616c, #a3a9b5);
-  --lijn: light-dark(#dcdfe5, #343842);
-  --accent: light-dark(#c22a1f, #ff7a6e);
-  --lettertype: system-ui, sans-serif;
+  --achtergrond: light-dark(#f4f4f0, #121211);
+  --tekst: light-dark(#111, #f0f0ea);
+  --zacht: light-dark(#555, #a5a59e);
+  --rood: light-dark(#d4140b, #ff6257);
+  --rood-vlak: #d4140b;
+  --lijn: 2px solid var(--tekst);
+  --kop: "Space Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0 auto;
-  max-width: 40rem;
-  padding: 0 1.25rem;
+  max-width: 75rem;
+  padding: 2rem clamp(1.25rem, 4vw, 2.5rem) 0;
   background: var(--achtergrond);
   color: var(--tekst);
-  font: 1rem/1.5 var(--lettertype);
+  font: 1rem/1.5 var(--mono);
+  -webkit-text-size-adjust: 100%;
 }
 
-h2 { font-size: 1rem; }
-p { margin: 0.25rem 0; }
-a { color: var(--accent); }
+a { color: inherit; text-underline-offset: 0.2em; }
+a:hover { color: var(--rood); }
+p { margin: 0; }
+.zacht { color: var(--zacht); font-size: 0.875rem; font-weight: 400; }
 
-/* Het eerste scherm: teller en laatste lek */
-.boven {
-  min-height: 100svh;
+header {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-  padding: 1.5rem 0;
-  text-align: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 0.75rem;
+  border-bottom: var(--lijn);
+  padding-bottom: 0.25rem;
+  font-size: 0.9375rem;
 }
-.teller { margin: 0; font-weight: 400; }
+nav { display: flex; gap: 1.25rem; }
+nav a { padding: 0.6rem 0; }
+
+/* De teller */
+h1 { margin: 0; padding-top: 1.75rem; font-family: var(--kop); font-weight: 700; }
 .getal {
   display: block;
-  color: var(--accent);
-  font-size: clamp(7rem, 35vw, 14rem);
-  font-weight: 800;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+  /* Zo groot mogelijk, maar drie cijfers passen op een telefoon en alles past op één scherm. */
+  font-size: min(50vw, 48svh, 32.5rem);
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  margin-left: -0.035em;
 }
-.tekst { font-size: 1.5rem; }
-.record, .lek-voet, .lek-kop time, footer { color: var(--zacht); }
-.voorbeeld {
-  display: inline-block;
-  border: 1px solid var(--lijn);
-  border-radius: 4px;
-  padding: 0 0.4rem;
-  color: var(--zacht);
-  font-size: 0.85rem;
+.zin {
+  display: block;
+  max-width: 16em;
+  margin-top: 0.5em;
+  font-size: clamp(1.75rem, 5vw, 3.5rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+mark {
+  background: var(--rood-vlak);
+  color: #fff;
+  padding: 0 0.18em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
-/* De lijst onder de vouw */
-.lijst ol { list-style: none; margin: 0; padding: 0; }
-.lijst li { padding: 1rem 0; border-top: 1px solid var(--lijn); }
-.lijst time { display: block; }
-.lijst strong { font-size: 1.15rem; }
+/* Het laatste lek: vier vakken naast elkaar, op een telefoon twee bij twee */
+.laatste {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  margin: 2rem 0 0;
+  background: var(--tekst); /* schijnt door de gap en vormt de lijnen */
+  border-block: var(--lijn);
+}
+.laatste div { background: var(--achtergrond); padding: 0.9rem 0.9rem 0.9rem 1rem; }
+.laatste div:first-child { padding-left: 0; }
+.laatste dd { margin: 0.25rem 0 0; overflow-wrap: break-word; hyphens: auto; }
+dt, thead {
+  color: var(--zacht);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.regel { max-width: 47.5rem; margin-top: 1rem; }
+.regel:not(.zacht)::before { content: "> "; }
+.regel p { display: inline; }
+
+/* De lijst */
+#lijst { margin-top: 7rem; }
+.lijst-kop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
+  margin-bottom: 1rem;
+}
+h2 { margin: 0; font: 700 clamp(2rem, 4vw, 2.75rem)/1.2 var(--kop); letter-spacing: -0.02em; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 0.9rem 1.25rem 0.9rem 0; text-align: left; vertical-align: top; }
+th { padding-block: 0 0.6rem; font-weight: 400; }
+tbody tr { border-top: var(--lijn); }
+:is(th, td):nth-child(n + 3) { text-align: right; white-space: nowrap; }
+:is(th, td):last-child { padding-right: 0; }
+.datum { white-space: nowrap; }
+.organisatie p { color: var(--zacht); font-size: 0.875rem; margin-top: 0.25rem; }
+.langste { color: var(--rood); font-weight: 700; }
 
 footer {
-  margin-top: 2rem;
-  padding: 1rem 0 2rem;
-  border-top: 1px solid var(--lijn);
+  margin-top: 4rem;
+  padding: 1.25rem 0 3rem;
+  border-top: var(--lijn);
   font-size: 0.875rem;
+}
+
+@media (max-width: 42rem) {
+  body { padding-top: 0.75rem; }
+  header { font-size: 0.875rem; }
+  nav { gap: 1rem; }
+  .laatste { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 1.5rem; font-size: 0.9375rem; }
+  .laatste div { padding: 0.75rem 0.5rem 0.75rem 0.75rem; }
+  .laatste div:nth-child(odd) { padding-left: 0; }
+  #lijst { margin-top: 4rem; }
+
+  /* Elke rij wordt een blokje, zodat je nooit opzij hoeft te schuiven. */
+  thead { display: none; }
+  tbody tr {
+    display: grid;
+    grid-template: "datum bron" "organisatie organisatie" "getroffen gat" / 1fr auto;
+    gap: 0.4rem 1rem;
+    padding: 0.5rem 0 0.9rem;
+  }
+  tbody td { padding: 0; }
+  .datum { grid-area: datum; align-self: center; }
+  .bron { grid-area: bron; }
+  .bron a { display: block; padding: 0.6rem 0 0.6rem 1.5rem; }
+  .organisatie { grid-area: organisatie; overflow-wrap: anywhere; }
+  tbody .getroffen { grid-area: getroffen; text-align: left; }
+  .gat { grid-area: gat; }
+  [data-label]::before { content: attr(data-label) " "; color: var(--zacht); font-weight: 400; }
 }

@@ -64,8 +64,11 @@ export default function (eleventyConfig) {
       record: Math.max(0, ...periodes),
       heeftLek: lekken.length > 0,
     };
+    // Per lek: hoeveel dagen het daarvoor stil was. Nieuwste eerst, net als de lijst.
+    const gaten = periodes.reverse();
     return {
       ...basis,
+      gaten,
       doetAlsof: doetAlsof ? vandaag() : "",
       nu: tellerstand({ ...basis, vandaag: vandaag() }),
     };

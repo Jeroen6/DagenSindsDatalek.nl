@@ -29,11 +29,12 @@ export function tellerstand({ sinds, record, heeftLek, vandaag }) {
   const getal = Math.abs(verschil);
   const dagen = getal === 1 ? "dag" : "dagen";
 
-  let tekst = `${dagen} zonder datalek in het nieuws`;
-  if (verschil < 0) tekst = `${dagen} tot we beginnen met tellen`;
-  else if (heeftLek) tekst = `${dagen} sinds het laatste datalek`;
+  // "nadruk" is het deel van de zin dat in het rode vlak staat.
+  let [tekst, nadruk] = [`${dagen} zonder`, "gepubliceerd datalek"];
+  if (verschil < 0) [tekst, nadruk] = [`${dagen} tot we beginnen met`, "tellen"];
+  else if (heeftLek) [tekst, nadruk] = [`${dagen} sinds het laatste`, "gepubliceerde datalek"];
 
-  return { getal, tekst, record: inDagen(Math.max(record, verschil, 0)) };
+  return { getal, tekst, nadruk, record: inDagen(Math.max(record, verschil, 0)) };
 }
 
 if (typeof document !== "undefined") {

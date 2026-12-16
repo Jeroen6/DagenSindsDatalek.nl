@@ -2,37 +2,59 @@
 layout: basis.njk
 permalink: index.html
 ---
-{% from "lek.njk" import details %}
-{% set teller = collections.datalekken | teller %}
-{% set laatste = collections.datalekken[0] %}
-<main class="boven">
-  {% if teller.doetAlsof %}<p class="voorbeeld">Voorvertoning: doet alsof het {{ teller.doetAlsof | leesbareDatum }} is</p>{% endif %}
-  <h1 class="teller" data-sinds="{{ teller.sinds }}" data-record="{{ teller.record }}" data-heeft-lek="{{ teller.heeftLek }}" data-vandaag="{{ teller.doetAlsof }}">
+{% set lekken = collections.datalekken %}
+{% set teller = lekken | teller %}
+{% set laatste = lekken[0] %}
+<header>
+  <strong>dagensindsdatalek.nl</strong>
+  <nav>{% if laatste %}<a href="#lijst">lijst</a> {% endif %}<a href="#over">over</a> <a href="feed.xml">rss</a></nav>
+</header>
+
+<main>
+  <h1 data-sinds="{{ teller.sinds }}" data-record="{{ teller.record }}" data-heeft-lek="{{ teller.heeftLek }}" data-vandaag="{{ teller.doetAlsof }}">
     <span class="getal" data-teller="getal">{{ teller.nu.getal }}</span>
-    <span class="tekst" data-teller="tekst">{{ teller.nu.tekst }}</span>
+    <span class="zin"><span data-teller="tekst">{{ teller.nu.tekst }}</span> <mark data-teller="nadruk">{{ teller.nu.nadruk }}</mark>.</span>
   </h1>
-  <p class="record">Record: <span data-teller="record">{{ teller.nu.record }}</span> zonder datalek</p>
+
   {% if laatste %}
-  <article class="laatste">
-    <h2>Het laatste lek</h2>
-    {{ details(laatste) }}
-  </article>
-  <a class="naar-lijst" href="#lijst">Alle datalekken ({{ collections.datalekken.length }}) ↓</a>
+  <dl class="laatste">
+    <div><dt>laatste</dt><dd><strong>{{ laatste.data.organisatie }}</strong></dd></div>
+    <div><dt>datum</dt><dd>{{ laatste.data.datum | iso }}</dd></div>
+    <div><dt>getroffen</dt><dd>{% if laatste.data.getroffen != null %}{{ laatste.data.getroffen | getal }}{% else %}?{% endif %}</dd></div>
+    <div><dt>bron</dt><dd><a href="{{ laatste.data.bron }}" rel="noopener">nieuwsbericht ↗</a></dd></div>
+  </dl>
+  <div class="regel">{{ laatste.content | safe }}</div>
+  {% endif %}
+  <p class="regel">Record zonder lek: <span data-teller="record">{{ teller.nu.record }}</span>. Wij houden de stand bij, want niemand anders doet het.</p>
+  {% if teller.doetAlsof %}<p class="regel zacht">Voorvertoning met verzonnen voorbeelden: doet alsof het {{ teller.doetAlsof | leesbareDatum }} is.</p>{% endif %}
+
+  {% if laatste %}
+  <section id="lijst">
+    <div class="lijst-kop">
+      <h2>Alle lekken</h2>
+      <span class="zacht">{{ lekken.length }} sinds {{ site.startdatum }}</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th scope="col">datum</th><th scope="col">organisatie</th><th scope="col">getroffen</th><th scope="col">gat</th><th scope="col">bron</th></tr>
+      </thead>
+      <tbody>
+        {% for lek in lekken %}
+        {% set gat = teller.gaten[loop.index0] %}
+        <tr>
+          <td class="datum">{{ lek.data.datum | iso }}</td>
+          <td class="organisatie"><strong>{{ lek.data.organisatie }}</strong>{% if lek.data.voorbeeld %} <span class="zacht">(voorbeeld)</span>{% endif %}{{ lek.content | safe }}</td>
+          <td class="getroffen" data-label="getroffen">{% if lek.data.getroffen != null %}{{ lek.data.getroffen | getal }}{% else %}?{% endif %}</td>
+          <td class="gat{% if gat and gat == teller.record %} langste{% endif %}" data-label="gat">{{ gat }}d</td>
+          <td class="bron"><a href="{{ lek.data.bron }}" rel="noopener" aria-label="Bron: {{ lek.data.organisatie }}">↗</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
   {% endif %}
 </main>
 
-{% if laatste %}
-<section class="lijst" id="lijst">
-  <h2>Alle datalekken sinds {{ site.startdatum | leesbareDatum }}</h2>
-  <ol reversed>
-    {% for lek in collections.datalekken %}
-    <li>{{ details(lek) }}</li>
-    {% endfor %}
-  </ol>
-</section>
-{% endif %}
-
-<footer>
-  <p>Dit is een satirische website. De grappen zijn van ons, de datalekken helaas niet: bij elk lek staat een link naar het nieuwsbericht. We tellen alleen wat het nieuws haalt, dus het echte aantal ligt hoger.</p>
-  <p><a href="feed.xml">RSS</a></p>
+<footer id="over">
+  <strong>satire.</strong> De datalekken komen uit openbare bronnen, het cynisme is van ons. We tellen alleen wat het nieuws haalt, dus het echte aantal ligt hoger. Lek toevoegen: één .md-bestand per pull request.
 </footer>
