@@ -40,6 +40,14 @@ Open http://localhost:8080. Wijzigingen zie je meteen. Stoppen doe je met Ctrl+C
 
 Lokaal zie je ook de bestanden met `voorbeeld: true`. Die zijn verzonnen en komen nooit op de echte site. Zolang het nog geen 2027 is, doet de lokale versie alsof het 1 maart 2027 is, zodat er iets te tellen valt.
 
+### De definitieve versie bekijken
+
+```powershell
+npm run definitief
+```
+
+Open http://localhost:8081. Dit is de site zoals GitHub hem publiceert: zonder voorbeelden en met de echte datum. Na een wijziging stop je hem met Ctrl+C en start je hem opnieuw.
+
 ## Online zetten
 
 1. Maak op GitHub een lege openbare repository en push deze map naar `main`.
