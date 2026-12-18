@@ -1,8 +1,10 @@
 # dagensindsdatalek.nl
 
-Satirische teller: hoeveel dagen is het geleden dat er een datalek in het nieuws was? We tellen vanaf 1 januari 2027.
+Satirische teller: hoeveel dagen is het geleden dat er een datalek in het nieuws was? We tellen vanaf 1 december 2026.
 
 ## Een datalek toevoegen
+
+We tellen alleen datalekken die in het Nederlandse nieuws kwamen en waarbij Nederlanders zijn getroffen. Een lek melden zonder zelf een bestand te maken kan via een issue.
 
 Maak in de map `datalekken/` een nieuw bestand, bijvoorbeeld `2027-01-14-gemeente-x.md`:
 
@@ -38,15 +40,13 @@ npm start
 
 Open http://localhost:8080. Wijzigingen zie je meteen. Stoppen doe je met Ctrl+C.
 
-Lokaal zie je ook de bestanden met `voorbeeld: true`. Die zijn verzonnen en komen nooit op de echte site. Zolang het nog geen 2027 is, doet de lokale versie alsof het 1 maart 2027 is, zodat er iets te tellen valt.
-
 ### De definitieve versie bekijken
 
 ```powershell
 npm run definitief
 ```
 
-Open http://localhost:8081. Dit is de site zoals GitHub hem publiceert: zonder voorbeelden en met de echte datum. Na een wijziging stop je hem met Ctrl+C en start je hem opnieuw.
+Open http://localhost:8081. Dit is precies de site zoals GitHub hem publiceert. Na een wijziging stop je hem met Ctrl+C en start je hem opnieuw.
 
 ## Online zetten
 

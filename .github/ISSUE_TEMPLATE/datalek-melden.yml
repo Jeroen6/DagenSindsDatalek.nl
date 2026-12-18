@@ -1,0 +1,51 @@
+name: Datalek melden
+description: Meld een datalek dat in de lijst ontbreekt.
+title: "Datalek: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We tellen alleen datalekken die in het **Nederlandse nieuws** kwamen en waarbij **Nederlanders** zijn getroffen. De hele wereld bijhouden lukt niet.
+
+        Wil je het lek zelf toevoegen? Een pull request met één `.md`-bestand in `datalekken/` is ook welkom.
+  - type: input
+    id: organisatie
+    attributes:
+      label: Organisatie
+      placeholder: Gemeente X
+    validations:
+      required: true
+  - type: input
+    id: datum
+    attributes:
+      label: Datum
+      description: De dag waarop het lek in het nieuws kwam, niet de dag van het lek zelf.
+      placeholder: jjjj-mm-dd
+    validations:
+      required: true
+  - type: input
+    id: bron
+    attributes:
+      label: Bron
+      description: Link naar een Nederlands nieuwsbericht of een bericht van de organisatie zelf.
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: getroffen
+    attributes:
+      label: Aantal getroffenen
+      description: Alleen als de bron een aantal noemt. Niet schatten.
+  - type: checkboxes
+    id: controle
+    attributes:
+      label: Controle
+      options:
+        - label: Het lek stond in het Nederlandse nieuws.
+          required: true
+        - label: Volgens de bron zijn er Nederlanders getroffen.
+          required: true
+        - label: Ik heb gecontroleerd dat het lek nog niet in de lijst staat, ook niet onder een leverancier of andere naam.
+          required: true
+        - label: Ik deel geen gelekte gegevens en geen links ernaartoe.
+          required: true

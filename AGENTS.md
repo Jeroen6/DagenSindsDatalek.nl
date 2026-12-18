@@ -2,6 +2,10 @@
 
 Satirische, statische site (Eleventy) die telt hoeveel dagen geleden er een datalek in het nieuws was. Alles is in het Nederlands: site, teksten, commits en foutmeldingen. Houd de opzet klein en voeg geen dependencies toe zonder overleg.
 
+## Wat telt mee
+
+Alleen datalekken die in het Nederlandse nieuws kwamen en waarbij Nederlanders zijn getroffen. Een Nederlandse bron die alleen over buitenlandse getroffenen schrijft, of die niet zegt of er Nederlanders bij zijn, telt niet mee. We kunnen de hele wereld niet bijhouden.
+
 ## Een datalek toevoegen
 
 Maak één bestand `datalekken/jjjj-mm-dd-organisatie.md`:
@@ -17,9 +21,19 @@ Een of twee zinnen: wat er lekte, met een droge grap.
 ```
 
 - `datum`: de dag waarop het lek in het nieuws kwam, niet de dag van het lek zelf.
-- `bron`: verplicht. Een bericht van een betrouwbaar nieuwsmedium of van de organisatie zelf. Open de link en controleer dat datum, organisatie en aantal daar echt staan.
+- `bron`: verplicht. Een bericht van een betrouwbaar Nederlands nieuwsmedium of van de organisatie zelf, waaruit blijkt dat er Nederlanders zijn getroffen. Open de link en controleer dat datum, organisatie en aantal daar echt staan.
 - `getroffen`: een heel getal zonder punten. Noemt de bron geen aantal, laat de regel dan weg. Schat nooit.
-- Controleer eerst of het lek niet al in de map staat. Nieuws over een bestaand lek is geen nieuw lek.
+- Controleer eerst op duplicaten, zie hieronder.
+
+## Duplicaatcheck
+
+Doe dit voor je een bestand maakt:
+
+1. Zoek op de organisatie en op elke genoemde leverancier of dienstverlener, bijvoorbeeld `git grep -i "bazaarvoice" -- datalekken/`. Zoek ook op andere schrijfwijzen (VodafoneZiggo/Ziggo, Booking/Booking.com).
+2. Kijk of de `bron` al in een ander bestand staat: `git grep -F "<link>" -- datalekken/`.
+3. Gaat het om hetzelfde incident als een bestaand bestand, dan is het geen nieuw lek. Denk aan een update met meer getroffenen, een later bericht van dezelfde organisatie, of een ander nieuwsmedium over hetzelfde lek. Pas dan hooguit het bestaande bestand aan, alleen als de bron dat onderbouwt, en houd de oorspronkelijke `datum`.
+4. Meldt een andere organisatie dat haar eigen klanten zijn geraakt door een hack bij dezelfde leverancier, dan is dat wel een nieuw lek. Noem de leverancier in de tekst, zodat de volgende check hem vindt.
+5. Twijfel je? Maak geen bestand en vraag het na.
 
 ## Redactieregels
 
@@ -28,13 +42,12 @@ Een of twee zinnen: wat er lekte, met een droge grap.
 - De grap gaat over de organisatie, nooit over slachtoffers of individuele medewerkers.
 - Neem geen gelekte gegevens op, en ook geen links ernaartoe.
 - Schrijf eigen tekst en kopieer geen zinnen uit het nieuwsbericht.
-- `voorbeeld: true` is alleen voor verzonnen voorbeelden. Die komen nooit op de echte site. Haal die regel er dus niet af, en zet hem niet bij een echt lek.
 
 ## Commando's
 
 | Commando | Doel |
 | --- | --- |
-| `npm start` | Voorvertoning met voorbeelden op poort 8080. Doet voor 2027 alsof het 1 maart 2027 is. |
+| `npm start` | Voorvertoning op poort 8080, ververst bij elke wijziging. |
 | `npm run definitief` | De site zoals hij online komt, op poort 8081. |
 | `npm test` | Test de berekening van de teller. |
 | `npm run build` | Bouwt de echte site en controleert alle datalekken. |
@@ -45,7 +58,7 @@ Elke push naar `main` zet de site meteen online.
 
 ## Niet aanpassen zonder overleg
 
-- De start van de telling op 1-1-2027 (`startdatum` in `_data/site.js`).
+- De start van de telling op 1-12-2026 (`startdatum` in `_data/site.js`).
 - De workflow in `.github/workflows/`. Pages publiceert via GitHub Actions, dus voeg geen `CNAME` of `.nojekyll` toe.
 - De licenties: MIT voor de code, CC BY 4.0 voor `datalekken/`, en de licenties bij de lettertypes.
 - De lettertypes in `assets/fonts/`. Die staan bewust op de site zelf. Laad niets van Google Fonts of andere externe diensten.
