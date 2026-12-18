@@ -1,13 +1,8 @@
 import { readFileSync } from "node:fs";
-import { dagenTussen, tellerstand, vandaagInNederland } from "./assets/teller.js";
+import { dagenTussen, dezeMaand, tellerstand, vandaagInNederland } from "./assets/teller.js";
 import site from "./_data/site.js";
 
-// `npm start` toont ook de voorbeelden; `npm run build` (de echte site) niet.
-const isVoorvertoning = process.env.ELEVENTY_RUN_MODE === "serve";
-
-const echteDatum = vandaagInNederland();
-const doetAlsof = isVoorvertoning && echteDatum < site.startdatum;
-const vandaag = () => (doetAlsof ? site.voorbeeldVandaag : vandaagInNederland());
+const vandaag = vandaagInNederland;
 
 const alsDatum = (waarde) =>
   waarde instanceof Date ? waarde.toISOString().slice(0, 10) : String(waarde ?? "");
@@ -42,11 +37,7 @@ export default function (eleventyConfig) {
 
   // Alle datalekken, nieuwste eerst.
   eleventyConfig.addCollection("datalekken", (api) => {
-    const lekken = api
-      .getFilteredByGlob("datalekken/*.md")
-      .filter(
-        ({ data }) => !data.voorbeeld || (isVoorvertoning && alsDatum(data.datum) <= vandaag()),
-      );
+    const lekken = api.getFilteredByGlob("datalekken/*.md");
     lekken.forEach(controleer);
     return lekken.sort(
       (a, b) =>
@@ -68,14 +59,16 @@ export default function (eleventyConfig) {
     return {
       ...basis,
       gaten,
-      doetAlsof: doetAlsof ? vandaag() : "",
+      datums: datums.slice(1),
+      maand: dezeMaand(datums.slice(1), vandaag()),
       nu: tellerstand({ ...basis, vandaag: vandaag() }),
     };
   });
 
   eleventyConfig.addFilter("iso", alsDatum);
-  eleventyConfig.addFilter("leesbareDatum", (datum) =>
-    new Date(alsDatum(datum)).toLocaleDateString("nl-NL", { dateStyle: "long", timeZone: "UTC" }),
+  // "2026-12-01" wordt "1-12-2026"
+  eleventyConfig.addFilter("kort", (datum) =>
+    alsDatum(datum).split("-").reverse().map(Number).join("-"),
   );
   eleventyConfig.addFilter("rssDatum", (datum) => new Date(alsDatum(datum)).toUTCString());
   eleventyConfig.addFilter("getal", (getal) => getal.toLocaleString("nl-NL"));

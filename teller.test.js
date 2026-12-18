@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dagenTussen, tellerstand, vandaagInNederland } from "./assets/teller.js";
+import { dagenTussen, dezeMaand, tellerstand, vandaagInNederland } from "./assets/teller.js";
 
 test("de dag wisselt om middernacht Nederlandse tijd", () => {
   assert.equal(vandaagInNederland(new Date("2026-12-31T22:59:00Z")), "2026-12-31");
@@ -27,4 +27,12 @@ test("de lopende periode kan het record verbreken", () => {
   const lek = { sinds: "2027-02-01", record: 20, heeftLek: true };
   assert.equal(tellerstand({ ...lek, vandaag: "2027-02-11" }).record, "20 dagen");
   assert.equal(tellerstand({ ...lek, vandaag: "2027-03-01" }).record, "28 dagen");
+});
+
+test("lekken per maand, met een grap die meegroeit", () => {
+  const datums = ["2026-11-30", "2026-12-01", "2026-12-07", "2027-01-02"];
+  assert.equal(dezeMaand(datums, "2026-12-18"), "Lekken in december: 2. Toeval.");
+  assert.equal(dezeMaand(datums, "2027-02-01"), "Lekken in februari: 0. Verdacht droog.");
+  const veel = Array.from({ length: 12 }, () => "2027-03-05");
+  assert.equal(dezeMaand(veel, "2027-03-31"), "Lekken in maart: 12. Daarmee is de satire eigenlijk overbodig.");
 });

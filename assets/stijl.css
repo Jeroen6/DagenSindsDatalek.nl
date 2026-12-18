@@ -103,6 +103,12 @@ dt, thead {
 .regel:not(.zacht)::before { content: "> "; }
 .regel p { display: inline; }
 
+/* Record en maandtelling: twee vakken naast elkaar, op een telefoon onder elkaar */
+.stand { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; margin-top: 3rem; }
+.stand > * { padding-top: 0.75rem; border-top: var(--lijn); }
+.stand .regel { margin-top: 0; }
+.stand .zacht { margin-top: 0.5rem; }
+
 /* De lijst */
 #lijst { margin-top: 7rem; }
 .lijst-kop {
@@ -140,6 +146,7 @@ footer {
   .laatste div { padding: 0.75rem 0.5rem 0.75rem 0.75rem; }
   .laatste div:nth-child(odd) { padding-left: 0; }
   #lijst { margin-top: 4rem; }
+  .stand { grid-template-columns: 1fr; }
 
   /* Elke rij wordt een blokje, zodat je nooit opzij hoeft te schuiven. */
   thead { display: none; }

@@ -43,16 +43,38 @@ export function tellerstand({ sinds, record, heeftLek, vandaag }) {
   };
 }
 
+const maanden = ["januari", "februari", "maart", "april", "mei", "juni", "juli", "augustus", "september", "oktober", "november", "december"];
+
+// Hoeveel lekken er deze maand in het nieuws kwamen, met een grap die meegroeit.
+// Tot vier volgt de grap het bekende rijtje incident, toeval, patroon, verdacht.
+// datums: alle lekdatums als "2027-01-31"
+export function dezeMaand(datums, vandaag) {
+  const maand = vandaag.slice(0, 7);
+  const aantal = datums.filter((datum) => datum.startsWith(maand)).length;
+  const grap =
+    aantal === 0 ? "Verdacht droog." :
+    aantal === 1 ? "Een incident." :
+    aantal === 2 ? "Toeval." :
+    aantal === 3 ? "Dat is een patroon." :
+    aantal === 4 ? "Ronduit verdacht." :
+    aantal < 10 ? "Het lekt als een vergiet." :
+    "Daarmee is de satire eigenlijk overbodig.";
+  const naam = maanden[Number(maand.slice(5)) - 1];
+  return `Lekken in ${naam}: ${aantal}. ${grap}`;
+}
+
 if (typeof document !== "undefined") {
   const teller = document.querySelector("[data-sinds]");
 
   const werkBij = () => {
+    const vandaag = vandaagInNederland();
     const { begonnen, ...stand } = tellerstand({
       sinds: teller.dataset.sinds,
       record: Number(teller.dataset.record),
       heeftLek: teller.dataset.heeftLek === "true",
-      vandaag: teller.dataset.vandaag || vandaagInNederland(),
+      vandaag,
     });
+    stand.maand = dezeMaand(teller.dataset.datums.split(",").filter(Boolean), vandaag);
     for (const [naam, waarde] of Object.entries(stand)) {
       const element = document.querySelector(`[data-teller="${naam}"]`);
       if (element.textContent !== String(waarde)) element.textContent = waarde;

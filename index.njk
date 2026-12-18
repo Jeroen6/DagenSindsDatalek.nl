@@ -7,11 +7,11 @@ permalink: index.html
 {% set laatste = lekken[0] %}
 <header>
   <strong>dagensindsdatalek.nl</strong>
-  <nav>{% if laatste %}<a href="#lijst">lijst</a> {% endif %}<a href="#over">over</a> <a href="feed.xml">rss</a></nav>
+  <nav>{% if laatste %}<a href="#lijst">lijst</a> {% endif %}<a href="{{ site.repo }}" rel="noopener">over</a> <a href="feed.xml">rss</a></nav>
 </header>
 
 <main>
-  <h1 data-sinds="{{ teller.sinds }}" data-record="{{ teller.record }}" data-heeft-lek="{{ teller.heeftLek }}" data-vandaag="{{ teller.doetAlsof }}">
+  <h1 data-sinds="{{ teller.sinds }}" data-record="{{ teller.record }}" data-heeft-lek="{{ teller.heeftLek }}" data-datums="{{ teller.datums | join(",") }}">
     <span class="getal" data-teller="getal">{{ teller.nu.getal }}</span>
     <span class="zin"><span data-teller="tekst">{{ teller.nu.tekst }}</span> <mark data-teller="nadruk">{{ teller.nu.nadruk }}</mark>.</span>
   </h1>
@@ -25,8 +25,13 @@ permalink: index.html
   </dl>
   <div class="regel">{{ laatste.content | safe }}</div>
   {% endif %}
-  <p class="regel">Record zonder lek: <span data-teller="record">{{ teller.nu.record }}</span>. Wij houden de stand bij, want niemand anders doet het.</p>
-  {% if teller.doetAlsof %}<p class="regel zacht">Voorvertoning met verzonnen voorbeelden: doet alsof het {{ teller.doetAlsof | leesbareDatum }} is.</p>{% endif %}
+  <div class="stand">
+  <div>
+    <p class="regel">Record zonder lek: <span data-teller="record">{{ teller.nu.record }}</span>. Wij houden de stand bij, want niemand anders doet het.</p>
+    <p class="zacht">We tellen sinds {{ site.startdatum | kort }}.</p>
+  </div>
+  <p class="regel" data-teller="maand">{{ teller.maand }}</p>
+  </div>
 
   {% if laatste %}
   <section id="lijst">
@@ -43,7 +48,7 @@ permalink: index.html
         {% set gat = teller.gaten[loop.index0] %}
         <tr>
           <td class="datum">{{ lek.data.datum | iso }}</td>
-          <td class="organisatie"><strong>{{ lek.data.organisatie }}</strong>{% if lek.data.voorbeeld %} <span class="zacht">(voorbeeld)</span>{% endif %}{{ lek.content | safe }}</td>
+          <td class="organisatie"><strong>{{ lek.data.organisatie }}</strong>{{ lek.content | safe }}</td>
           <td class="getroffen" data-label="getroffen">{% if lek.data.getroffen != null %}{{ lek.data.getroffen | getal }}{% else %}?{% endif %}</td>
           <td class="gat{% if gat and gat == teller.record %} langste{% endif %}" data-label="gat">{{ gat }}d</td>
           <td class="bron"><a href="{{ lek.data.bron }}" rel="noopener" aria-label="Bron: {{ lek.data.organisatie }}">↗</a></td>
