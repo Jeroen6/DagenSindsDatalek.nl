@@ -40,21 +40,6 @@ npm start
 
 Open http://localhost:8080. Wijzigingen zie je meteen. Stoppen doe je met Ctrl+C.
 
-### De definitieve versie bekijken
-
-```powershell
-npm run definitief
-```
-
-Open http://localhost:8081. Dit is precies de site zoals GitHub hem publiceert. Na een wijziging stop je hem met Ctrl+C en start je hem opnieuw.
-
-## Online zetten
-
-1. Maak op GitHub een lege openbare repository en push deze map naar `main`.
-2. Kies in de repository **Settings → Pages → Source: GitHub Actions**.
-3. Start de workflow opnieuw via **Actions** als de eerste keer mislukte omdat stap 2 nog niet gedaan was.
-4. Vul bij **Settings → Pages → Custom domain** `dagensindsdatalek.nl` in en stel bij je domeinprovider de DNS in volgens [de uitleg van GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
-
 ## Waar staat wat?
 
 | Plek | Wat |

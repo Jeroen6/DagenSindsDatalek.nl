@@ -8,7 +8,6 @@
   "scripts": {
     "start": "eleventy --serve",
     "build": "eleventy",
-    "definitief": "eleventy --output=_definitief && eleventy-dev-server --dir=_definitief --port=8081",
     "test": "node --test"
   },
   "engines": {

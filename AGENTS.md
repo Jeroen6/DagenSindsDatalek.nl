@@ -48,7 +48,6 @@ Doe dit voor je een bestand maakt:
 | Commando | Doel |
 | --- | --- |
 | `npm start` | Voorvertoning op poort 8080, ververst bij elke wijziging. |
-| `npm run definitief` | De site zoals hij online komt, op poort 8081. |
 | `npm test` | Test de berekening van de teller. |
 | `npm run build` | Bouwt de echte site en controleert alle datalekken. |
 
