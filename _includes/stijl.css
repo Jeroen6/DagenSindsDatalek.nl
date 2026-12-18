@@ -1,14 +1,20 @@
-/* Lettertypes staan op de site zelf, zodat er niets naar Google lekt. */
+/* Deze CSS staat inline in de HTML (zie basis.njk): dat scheelt een request.
+   Paden zijn daarom vanaf de hoofdmap van de site. */
+
+/* Lettertypes staan op de site zelf, zodat er niets naar Google lekt.
+   Ingekort tot de diktes die we gebruiken: Space Grotesk alleen 700,
+   JetBrains Mono 400 tot 700. Gebruik je een andere dikte, maak het
+   lettertype dan opnieuw (zie README). */
 @font-face {
   font-family: "Space Grotesk";
-  src: url("fonts/space-grotesk.woff2") format("woff2");
-  font-weight: 300 700;
+  src: url("assets/fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 700;
   font-display: swap;
 }
 @font-face {
   font-family: "JetBrains Mono";
-  src: url("fonts/jetbrains-mono.woff2") format("woff2");
-  font-weight: 100 800;
+  src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
 

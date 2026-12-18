@@ -72,6 +72,14 @@ export default function (eleventyConfig) {
   );
   eleventyConfig.addFilter("rssDatum", (datum) => new Date(alsDatum(datum)).toUTCString());
   eleventyConfig.addFilter("getal", (getal) => getal.toLocaleString("nl-NL"));
+  // Haalt commentaar en overbodige witruimte uit de inline CSS.
+  eleventyConfig.addFilter("cssKort", (css) =>
+    String(css)
+      .replace(/\/\*[\s\S]*?\*\//g, "")
+      .replace(/\s+/g, " ")
+      .replace(/\s*([{};])\s*/g, "$1")
+      .trim(),
+  );
 }
 
 export const config = {

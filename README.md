@@ -46,7 +46,7 @@ Open http://localhost:8080. Wijzigingen zie je meteen. Stoppen doe je met Ctrl+C
 | --- | --- |
 | `datalekken/` | Eén bestand per datalek |
 | `index.njk` | De homepage |
-| `assets/stijl.css` | De vormgeving |
+| `_includes/stijl.css` | De vormgeving (komt inline in de HTML) |
 | `assets/teller.js` | De berekening van de teller |
 | `_data/site.js` | Titel, adres en startdatum |
 | `eleventy.config.js` | Instellingen en controles van de sitebouwer ([Eleventy](https://www.11ty.dev)) |
@@ -55,6 +55,6 @@ Open http://localhost:8080. Wijzigingen zie je meteen. Stoppen doe je met Ctrl+C
 
 - De lijst met datalekken (alles in `datalekken/`) valt onder [CC BY 4.0](datalekken/LICENSE). Hergebruik mag, met vermelding van dagensindsdatalek.nl.
 - De code valt onder [MIT](LICENSE).
-- De lettertypes in `assets/fonts/` hebben hun eigen licentie (SIL Open Font License), die ernaast staat.
+- De lettertypes in `assets/fonts/` hebben hun eigen licentie (SIL Open Font License), die ernaast staat. Ze zijn ingekort tot de diktes die de site gebruikt, met [fonttools](https://github.com/fonttools/fonttools): `fonttools varLib.instancer <bron>.woff2 wght=700` voor Space Grotesk en `wght=400:700` voor JetBrains Mono.
 
 Met een pull request ga je ermee akkoord dat je bijdrage onder dezelfde licentie wordt gepubliceerd.
