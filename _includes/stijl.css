@@ -134,6 +134,7 @@ tbody tr { border-top: var(--lijn); }
 :is(th, td):last-child { padding-right: 0; }
 .datum { white-space: nowrap; }
 .organisatie p { color: var(--zacht); font-size: 0.875rem; margin-top: 0.25rem; }
+.bron a + a { margin-left: 0.6rem; }
 .langste { color: var(--rood); font-weight: 700; }
 
 footer {

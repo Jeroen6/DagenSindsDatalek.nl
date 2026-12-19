@@ -21,7 +21,7 @@ Een of twee zinnen: wat er lekte, met een droge grap.
 ```
 
 - `datum`: de dag waarop het lek in het nieuws kwam, niet de dag van het lek zelf.
-- `bron`: verplicht. Een bericht van een betrouwbaar Nederlands nieuwsmedium of van de organisatie zelf, waaruit blijkt dat er Nederlanders zijn getroffen. Open de link en controleer dat datum, organisatie en aantal daar echt staan.
+- `bron`: verplicht. Een bericht van een betrouwbaar Nederlands nieuwsmedium of van de organisatie zelf, waaruit blijkt dat er Nederlanders zijn getroffen. Meer bronnen? Zet ze als lijst onder elkaar (`- https://...`); de eerste is de hoofdbron. Open de link en controleer dat datum, organisatie en aantal daar echt staan.
 - `getroffen`: een heel getal zonder punten. Noemt de bron geen aantal, laat de regel dan weg. Schat nooit.
 - Controleer eerst op duplicaten, zie hieronder.
 
@@ -32,7 +32,7 @@ Doe dit voor je een bestand maakt:
 1. Zoek op de organisatie en op elke genoemde leverancier of dienstverlener, bijvoorbeeld `git grep -i "bazaarvoice" -- datalekken/`. Zoek ook op andere schrijfwijzen (VodafoneZiggo/Ziggo, Booking/Booking.com).
 2. Kijk of de `bron` al in een ander bestand staat: `git grep -F "<link>" -- datalekken/`.
 3. Gaat het om hetzelfde incident als een bestaand bestand, dan is het geen nieuw lek. Denk aan een update met meer getroffenen, een later bericht van dezelfde organisatie, of een ander nieuwsmedium over hetzelfde lek. Pas dan hooguit het bestaande bestand aan, alleen als de bron dat onderbouwt, en houd de oorspronkelijke `datum`.
-4. Meldt een andere organisatie dat haar eigen klanten zijn geraakt door een hack bij dezelfde leverancier, dan is dat wel een nieuw lek. Noem de leverancier in de tekst, zodat de volgende check hem vindt.
+4. Een hack bij één leverancier is één lek, ook als meerdere organisaties hun klanten waarschuwen. Het telt op de dag van het eerste nieuwsbericht. Zet de leverancier in `organisatie` met de getroffen organisaties tussen haakjes, bijvoorbeeld `Yotpo (Marie-Stella-Maris, IKEA)`. Meldt later nog een organisatie zich, vul dan alleen die lijst aan.
 5. Twijfel je? Maak geen bestand en vraag het na.
 
 ## Redactieregels

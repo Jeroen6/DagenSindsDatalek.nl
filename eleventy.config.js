@@ -4,6 +4,9 @@ import site from "./_data/site.js";
 
 const vandaag = vandaagInNederland;
 
+// "bron" mag één link zijn of een lijst met links.
+const bronnen = (bron) => [bron].flat().filter((link) => link != null && link !== "");
+
 const alsDatum = (waarde) =>
   waarde instanceof Date ? waarde.toISOString().slice(0, 10) : String(waarde ?? "");
 
@@ -20,7 +23,9 @@ function controleer(lek) {
   if (iso < site.startdatum) fout(`"datum" ligt voor ${site.startdatum}, de start van de telling`);
   if (iso > vandaag()) fout('"datum" ligt in de toekomst');
   if (!organisatie) fout('"organisatie" ontbreekt');
-  if (!/^https?:\/\//.test(bron ?? "")) fout('"bron" moet een link zijn die begint met https://');
+  const links = bronnen(bron);
+  if (!links.length || links.some((link) => !/^https?:\/\//.test(String(link))))
+    fout('"bron" moet een link zijn die begint met https://, of een lijst van zulke links');
   // YAML leest 12.000 als 12, dus kijk ook naar wat er letterlijk staat.
   const metPunt = /^getroffen:\s*\d+\./m.test(readFileSync(lek.inputPath, "utf8"));
   if (getroffen != null && (metPunt || !Number.isInteger(getroffen)))
@@ -66,6 +71,7 @@ export default function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("iso", alsDatum);
+  eleventyConfig.addFilter("bronnen", bronnen);
   // "2026-12-01" wordt "1-12-2026"
   eleventyConfig.addFilter("kort", (datum) =>
     alsDatum(datum).split("-").reverse().map(Number).join("-"),

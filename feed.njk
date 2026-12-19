@@ -12,7 +12,7 @@ permalink: feed.xml
     {%- for lek in collections.datalekken %}
     <item>
       <title>Datalek: {{ lek.data.organisatie }}</title>
-      <link>{{ lek.data.bron }}</link>
+      <link>{{ lek.data.bron | bronnen | first }}</link>
       <guid isPermaLink="false">{{ lek.fileSlug }}-{{ lek.data.datum | iso }}</guid>
       <pubDate>{{ lek.data.datum | rssDatum }}</pubDate>
       <description>{{ lek.content }}</description>

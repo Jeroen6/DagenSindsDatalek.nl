@@ -21,7 +21,7 @@ permalink: index.html
     <div><dt>laatste</dt><dd><strong>{{ laatste.data.organisatie }}</strong></dd></div>
     <div><dt>datum</dt><dd>{{ laatste.data.datum | iso }}</dd></div>
     <div><dt>getroffen</dt><dd>{% if laatste.data.getroffen != null %}{{ laatste.data.getroffen | getal }}{% else %}?{% endif %}</dd></div>
-    <div><dt>bron</dt><dd><a href="{{ laatste.data.bron }}" rel="noopener">nieuwsbericht ↗</a></dd></div>
+    <div><dt>bron</dt><dd>{% for link in laatste.data.bron | bronnen %}<a href="{{ link }}" rel="noopener">{% if loop.first %}nieuwsbericht{% else %}{{ loop.index }}{% endif %} ↗</a>{% if not loop.last %} {% endif %}{% endfor %}</dd></div>
   </dl>
   <div class="regel">{{ laatste.content | safe }}</div>
   {% endif %}
@@ -51,7 +51,7 @@ permalink: index.html
           <td class="organisatie"><strong>{{ lek.data.organisatie }}</strong>{{ lek.content | safe }}</td>
           <td class="getroffen" data-label="getroffen">{% if lek.data.getroffen != null %}{{ lek.data.getroffen | getal }}{% else %}?{% endif %}</td>
           <td class="gat{% if gat and gat == teller.record %} langste{% endif %}" data-label="gat">{{ gat }}d</td>
-          <td class="bron"><a href="{{ lek.data.bron }}" rel="noopener" aria-label="Bron: {{ lek.data.organisatie }}">↗</a></td>
+          <td class="bron">{% for link in lek.data.bron | bronnen %}<a href="{{ link }}" rel="noopener" aria-label="Bron {{ loop.index }}: {{ lek.data.organisatie }}">↗</a>{% endfor %}</td>
         </tr>
         {% endfor %}
       </tbody>
